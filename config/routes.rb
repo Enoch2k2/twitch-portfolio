@@ -7,4 +7,9 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+  namespace :api do
+    get "welcome", to: "static#welcome"
+  end
+
+  root "application#welcome"
 end
