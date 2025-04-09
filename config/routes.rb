@@ -9,6 +9,7 @@ Rails.application.routes.draw do
   # root "posts#index"
   namespace :api do
     get "welcome", to: "static#welcome"
+    get "goodbye", to: "static#goodbye"
   end
 
   root "application#welcome"

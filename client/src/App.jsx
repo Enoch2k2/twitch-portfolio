@@ -10,9 +10,7 @@ function App() {
 
   useEffect(() => {
     fetch('/api/welcome')
-      .then(resp => resp.json())
-      .then(data => console.log(data))
-  }, [])
+  })
 
   return (
     <>

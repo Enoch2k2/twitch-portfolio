@@ -20,12 +20,7 @@ const theme = createTheme({
     text: {
       primary: '#FFFFFF', // White font
     },
-  },
-  typography: {
-    allVariants: {
-      color: '#FFFFFF', // Ensures all typography variants use white text
-    },
-  },
+  }
 });
 
 createRoot(document.getElementById('root')).render(
