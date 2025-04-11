@@ -2,8 +2,15 @@ import React from 'react';
 import * as yup from 'yup';
 import { useFormik } from 'formik';
 import { Box, TextField, Button, Typography, Container, Paper } from '@mui/material';
+import { useSignupMutation } from '../../services/userApi';
+import { loginUser } from '../../slices/userSlice';
+import { useDispatch } from 'react-redux';
 
 const Signup = () => {
+  const [signup, { isLoading, error }] = useSignupMutation();
+
+  const dispatch = useDispatch()
+
   const initialValues = {
     username: '',
     password: '',
@@ -19,8 +26,9 @@ const Signup = () => {
       .required('Confirm Password is required'),
   });
 
-  const handleSubmit = (values) => {
-    console.log(values);
+  const handleSubmit = async ({ username, password }) => {
+    const user = await signup({ username, password }).unwrap()
+    dispatch(loginUser(user))
   };
 
   const formik = useFormik({
@@ -72,7 +80,7 @@ const Signup = () => {
               helperText={formik.touched.confirmPassword && formik.errors.confirmPassword}
             />
           </Box>
-          <Button type="submit" variant="contained" color="primary" fullWidth>
+          <Button type="submit" variant="contained" color="primary" disabled={isLoading} fullWidth>
             Create Account
           </Button>
         </form>

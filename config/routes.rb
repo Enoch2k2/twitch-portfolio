@@ -10,6 +10,8 @@ Rails.application.routes.draw do
   namespace :api do
     get "welcome", to: "static#welcome"
     get "goodbye", to: "static#goodbye"
+
+    post "signup", to: "users#create"
   end
 
   root "application#welcome"

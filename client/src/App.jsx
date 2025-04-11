@@ -4,13 +4,8 @@ import Signup from './components/auth/Signup'
 import Login from './components/auth/Login'
 import { Container } from '@mui/material'
 import Landing from './components/static/Landing'
-import { useEffect } from 'react'
 
 function App() {
-
-  useEffect(() => {
-    fetch('/api/welcome')
-  })
 
   return (
     <>
