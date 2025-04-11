@@ -12,6 +12,8 @@ Rails.application.routes.draw do
     get "goodbye", to: "static#goodbye"
 
     post "signup", to: "users#create"
+
+    delete "logout", to: "sessions#logout"
   end
 
   root "application#welcome"

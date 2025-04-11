@@ -5,11 +5,13 @@ import { Box, TextField, Button, Typography, Container, Paper } from '@mui/mater
 import { useSignupMutation } from '../../services/userApi';
 import { loginUser } from '../../slices/userSlice';
 import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 
 const Signup = () => {
   const [signup, { isLoading, error }] = useSignupMutation();
 
   const dispatch = useDispatch()
+  const navigate = useNavigate()
 
   const initialValues = {
     username: '',
@@ -29,6 +31,7 @@ const Signup = () => {
   const handleSubmit = async ({ username, password }) => {
     const user = await signup({ username, password }).unwrap()
     dispatch(loginUser(user))
+    navigate(`/profile/${user.username}`)
   };
 
   const formik = useFormik({

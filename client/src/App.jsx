@@ -4,9 +4,9 @@ import Signup from './components/auth/Signup'
 import Login from './components/auth/Login'
 import { Container } from '@mui/material'
 import Landing from './components/static/Landing'
+import Dashboard from './components/user/Dashboard'
 
 function App() {
-
   return (
     <>
       <Router>
@@ -16,6 +16,7 @@ function App() {
             <Route path="/" element={<Landing />} />
             <Route path="/signup" element={<Signup />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/profile/:username" element={<Dashboard />} />
           </Routes>
         </Container>
       </Router>

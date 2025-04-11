@@ -7,7 +7,7 @@ const userSlice = createSlice({
     currentUser: null
   },
   reducers: {
-    loginUser: (state, action) => ({ user: action.payload, loggedIn: true }),
+    loginUser: (state, action) => ({currentUser: action.payload, loggedIn: true }),
     logoutUser: (state, action) => ({ user: null, loggedIn: false })
   },
 });
