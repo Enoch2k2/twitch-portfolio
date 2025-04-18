@@ -8,14 +8,21 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
   namespace :api do
+
+    # static routes
     get "welcome", to: "static#welcome"
     get "goodbye", to: "static#goodbye"
-
     
+    # authentication routes
     post "signup", to: "users#create"
     post "login", to: "sessions#create"
     get "current_user", to: "sessions#show"
     delete "logout", to: "sessions#logout"
+    
+    # games routes
+    get "/games", to: "games#index"
+    get "/games/:directory_name", to: "games#show"
+
   end
 
   root "application#welcome"

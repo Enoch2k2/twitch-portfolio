@@ -3,6 +3,7 @@ import { configureStore } from '@reduxjs/toolkit'
 import { setupListeners } from '@reduxjs/toolkit/query'
 import { railsApi } from './services/railsApi'
 import { userApi} from './services/userApi'
+import { gameApi } from './services/gameApi'
 import userReducer from './slices/userSlice'
 
 export const store = configureStore({
@@ -10,12 +11,13 @@ export const store = configureStore({
     // Add the generated reducer as a specific top-level slice
     [railsApi.reducerPath]: railsApi.reducer,
     [userApi.reducerPath]: userApi.reducer,
+    [gameApi.reducerPath]: gameApi.reducer,
     user: userReducer,
   },
   // Adding the api middleware enables caching, invalidation, polling,
   // and other useful features of `rtk-query`.
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(railsApi.middleware, userApi.middleware),
+    getDefaultMiddleware().concat(railsApi.middleware, userApi.middleware, gameApi.middleware),
 })
 
 // optional, but required for refetchOnFocus/refetchOnReconnect behaviors

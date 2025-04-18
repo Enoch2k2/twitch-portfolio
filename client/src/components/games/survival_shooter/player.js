@@ -1,4 +1,8 @@
-class Player {
+import Laserbeam from "./laserbeam"
+
+import { GAME_HEIGHT, GAME_WIDTH } from "./globals"
+
+export default class Player {
     constructor(x, y, width, height, color) {
         this.x = x
         this.y = y
@@ -34,16 +38,16 @@ class Player {
         if(this.canFire) {
             if(this.facing == "up") {
                 const laserbeam = new Laserbeam(this.x + (this.width / 2) - 1.5, this.y - 10 - 2, 10, 3, 'green', this.facing)
-                laserbeams.push(laserbeam)
+                window.laserbeams.push(laserbeam)
             } else if (this.facing == "down") {
                 const laserbeam = new Laserbeam(this.x + (this.width / 2) - 1.5, this.y + player.height + 2, 10, 3, 'green', this.facing)
-                laserbeams.push(laserbeam)
+                window.laserbeams.push(laserbeam)
             } else if (this.facing == 'left') {
                 const laserbeam = new Laserbeam(this.x - 10 - 2, this.y + (this.height / 2) - 1.5, 3, 10, 'green', this.facing)
-                laserbeams.push(laserbeam)
+                window.laserbeams.push(laserbeam)
             } else if (this.facing == 'right') {
                 const laserbeam = new Laserbeam(this.x + player.width + 2, this.y + (this.height / 2) - 1.5, 3, 10, 'green', this.facing)
-                laserbeams.push(laserbeam)
+                window.laserbeams.push(laserbeam)
             }
 
             this.canFire = false
@@ -67,7 +71,7 @@ class Player {
     }
 
     draw() {
-        ctx.fillStyle = this.color
-        ctx.fillRect(this.x, this.y, this.width, this.height)
+        window.ctx.fillStyle = this.color
+        window.ctx.fillRect(this.x, this.y, this.width, this.height)
     }
 }

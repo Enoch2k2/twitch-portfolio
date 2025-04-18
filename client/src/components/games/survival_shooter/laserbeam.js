@@ -1,6 +1,6 @@
+import { GAME_HEIGHT, GAME_WIDTH } from "./globals"
 
-
-class Laserbeam {
+export default class Laserbeam {
     constructor(x, y, height, width, color, facing) {
         this.x = x
         this.y = y
@@ -35,13 +35,13 @@ class Laserbeam {
                 this.x += this.speed
             }
         } else {
-            let idx = laserbeams.indexOf(this)
-            laserbeams.splice(idx, 1)
+            let idx = window.laserbeams.indexOf(this)
+            window.laserbeams.splice(idx, 1)
         }
     }
 
     draw() {
-        ctx.fillStyle = this.color
-        ctx.fillRect(this.x, this.y, this.width, this.height)
+        window.ctx.fillStyle = this.color
+        window.ctx.fillRect(this.x, this.y, this.width, this.height)
     }
 }

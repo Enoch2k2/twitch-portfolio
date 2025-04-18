@@ -7,8 +7,15 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
-puts "seeding data..."
+puts "deleting old data..."
 
+User.delete_all
+Game.delete_all
+
+puts "seeding Users..."
 User.create(username: "Bob", password: "testtest")
+
+puts "seeding Games..."
+Game.create(name: "Survival Shooter", directory_name: "survival_shooter")
 
 puts "done seeding"

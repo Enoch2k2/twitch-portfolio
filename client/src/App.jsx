@@ -10,6 +10,7 @@ import { useDispatch } from 'react-redux'
 import { loginUser } from './slices/userSlice'
 import { useGetCurrentUserQuery } from './services/userApi'
 import Games from './components/games/Games'
+import Game from './components/games/Game'
 
 function App() {
   const [loading, setLoading] = useState(true)
@@ -44,6 +45,7 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/profile/:username" element={<Dashboard />} />
             <Route path="/games" element={<Games />} />
+            <Route path="/games/:directory_name" element={<Game />} />
           </Routes>
         </Container>
       </Router>
