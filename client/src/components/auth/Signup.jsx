@@ -1,17 +1,24 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import * as yup from 'yup';
 import { useFormik } from 'formik';
 import { Box, TextField, Button, Typography, Container, Paper } from '@mui/material';
 import { useSignupMutation } from '../../services/userApi';
 import { loginUser } from '../../slices/userSlice';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
 const Signup = () => {
   const [signup, { isLoading, error }] = useSignupMutation();
+  const { loggedIn, currentUser } = useSelector(state => state.user)
 
   const dispatch = useDispatch()
   const navigate = useNavigate()
+
+  useEffect(() => {
+    if(loggedIn) {
+      navigate(`/profile/${currentUser.username}`)
+    }
+  }, [])
 
   const initialValues = {
     username: '',

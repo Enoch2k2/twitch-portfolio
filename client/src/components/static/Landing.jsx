@@ -1,9 +1,20 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import { Fade, Slide } from '@mui/material';
+import { useNavigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 
 const Landing = () => {
+  const { loggedIn, currentUser } = useSelector(state => state.user)
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    if(loggedIn) {
+      navigate(`/profile/${currentUser.username}`)
+    }
+  }, [])
+
   return (
     <Box
       sx={{

@@ -1,9 +1,26 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import * as yup from 'yup';
 import { useFormik } from 'formik';
 import { Box, TextField, Button, Typography, Container, Paper } from '@mui/material';
+import { useLoginMutation } from '../../services/userApi';
+import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
+import { loginUser } from '../../slices/userSlice';
 
 const Login = () => {
+  const [error, setError] = useState(null)
+  const { loggedIn, currentUser } = useSelector(state => state.user)
+  const [login, { isLoading }] = useLoginMutation();
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
+
+
+  useEffect(() => {
+    if(loggedIn) {
+      navigate(`/profile/${currentUser.username}`)
+    }
+  }, [])
+
   const initialValues = {
     username: '',
     password: ''
@@ -14,8 +31,15 @@ const Login = () => {
     password: yup.string().min(3, 'Minimum 3 characters').max(25, 'Maximum 25 characters').required('Password is required'),
   });
 
-  const handleSubmit = (values) => {
-    console.log(values);
+  const handleSubmit = async ({ username, password }) => {
+    try {
+      const data = await login({ username, password }).unwrap()
+      dispatch(loginUser(data))
+      navigate(`/profile/${data.username}`)
+    }
+    catch (err) {
+      setError(err.data.error)
+    }
   };
 
   const formik = useFormik({
@@ -28,6 +52,9 @@ const Login = () => {
   return (
     <Container maxWidth="sm" sx={{ marginTop: 8 }}>
       <Paper elevation={3} sx={{ padding: 4 }}>
+        { error ? <Typography variant="p" component="p" align="center" sx={{color: 'red'}} gutterBottom>
+          {error}
+        </Typography> : null}
         <Typography variant="h4" component="h1" align="center" gutterBottom>
           Login to account
         </Typography>
@@ -55,7 +82,7 @@ const Login = () => {
               helperText={formik.touched.password && formik.errors.password}
             />
           </Box>
-          <Button type="submit" variant="contained" color="primary" fullWidth>
+          <Button type="submit" variant="contained" color="primary" disabled={isLoading} fullWidth>
             Login
           </Button>
         </form>
