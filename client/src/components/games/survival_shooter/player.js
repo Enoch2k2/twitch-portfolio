@@ -1,14 +1,11 @@
 import Laserbeam from "./laserbeam"
 
 import { GAME_HEIGHT, GAME_WIDTH } from "./globals"
+import Actor from "./actor"
 
-export default class Player {
+export default class Player extends Actor {
     constructor(x, y, width, height, color) {
-        this.x = x
-        this.y = y
-        this.width = width
-        this.height = height
-        this.color = color
+        super(x, y, width, height, color)
         this.facing = 'up'
         this.speed = 1.5
         this.moving = false
