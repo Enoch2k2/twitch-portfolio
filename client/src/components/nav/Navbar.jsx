@@ -19,7 +19,16 @@ const Navbar = () => {
   }
 
   const links = loggedIn ? <>
+  <Button
+      component={Link}
+      to="/games"
+      sx={{ color: 'cyan' }}
+    >
+      Games
+    </Button>
     <Button
+      component={Link}
+      to={`/profile/${currentUser.username}`}
       sx={{ color: 'cyan' }}
     >
       { currentUser.username }
